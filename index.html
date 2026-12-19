@@ -1,11 +1,23 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" prefix="og: https://ogp.me/ns#">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <!-- 検索エンジンにインデックスされないようにする設定 -->
   <meta name="robots" content="noindex, nofollow" />
-  <title>Merry Christmas</title>
+  <title>Merry Christmas 🎄 for TAMAKO</title>
+
+  <!-- LINE・SNSシェア時のプレビュー設定 (OGP) -->
+  <meta property="og:title" content="Merry Christmas 🎄 for TAMAKO" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nobucreative.github.io/christmas-2026for_TAMAKO/" />
+  <meta property="og:image" content="https://nobucreative.github.io/christmas-2026for_TAMAKO/ogp.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="675" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Merry Christmas 🎄 for TAMAKO" />
+  <meta name="twitter:image" content="https://nobucreative.github.io/christmas-2026for_TAMAKO/ogp.jpg" />
 
   <!-- 温かみのある日本語手書き風フォント -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -83,7 +95,7 @@
     }
 
     /* =========================================
-       1. 導入：星降る夜空の入り口（UIなし）
+1. 導入：星降る夜空の入り口（UIなし）
        ========================================= */
     .opening-sky {
       height: 82vh;
@@ -138,7 +150,7 @@
     }
 
     /* =========================================
-       2. 記憶の降下セクション（約2.5スクロール分）
+2. 記憶の降下セクション（約2.5スクロール分）
        ========================================= */
     .memories-journey {
       position: relative;
@@ -234,7 +246,7 @@
     }
 
     /* =========================================
-       3. 地上クライマックス：雪原・ツリー・レンガの家・プレゼント
+3. 地上クライマックス：雪原・ツリー・レンガの家・プレゼント
        ========================================= */
     .ground-scene {
       position: relative;
@@ -432,7 +444,7 @@
     }
 
     /* =========================================
-       4. メッセージカード（オーバーレイ・閉じる×なし）
+4. メッセージカード（オーバーレイ・閉じる×なし）
        ========================================= */
     .card-backdrop {
       position: fixed;
@@ -628,9 +640,11 @@
           <path d="M40 23C40 20 42.5 20 42.5 17" stroke="#FFD6E7" stroke-width="1.5" stroke-linecap="round"/>
           <path d="M45.5 24C45.5 21 48 21 48 18" stroke="#FFE6B3" stroke-width="1.5" stroke-linecap="round"/>
         </svg>
-        <p class="memory-text">ピザ食べて、教えてくれたチャイティーラテの飲み方。
+        <p class="memory-text">ピザ食べて
+教えてくれたチャイティーラテの飲み方。
 おいしかった。
-散歩しながら聞いたたまちゃんのきもちいまも覚えてる</p>
+散歩しながら聞いた
+たまちゃんのきもちいまも覚えてる</p>
       </article>
 
       <!-- 記憶 5 -->
@@ -920,9 +934,9 @@
 
   <script>
     /**
-     * =====================================================
-     * 1. 星とほんのり光るピンクの雪（Canvasアニメーション）
-     * =====================================================
+- =====================================================
+- 1. 星とほんのり光るピンクの雪（Canvasアニメーション）
+- =====================================================
      */
     function initSnowAndStars() {
       const canvas = document.getElementById('snow-canvas');
@@ -1038,9 +1052,9 @@
     }
 
     /**
-     * =====================================================
-     * 2. スクロールに合わせて記憶が光の中に現れては消える演出
-     * =====================================================
+- =====================================================
+- 2. スクロールに合わせて記憶が光の中に現れては消える演出
+- =====================================================
      */
     function initMemoryScroll() {
       const nodes = Array.from(document.querySelectorAll('.memory-node'));
@@ -1092,9 +1106,9 @@
     }
 
     /**
-     * =====================================================
-     * 3. プレゼントの箱タップ＆メッセージカード演出
-     * =====================================================
+- =====================================================
+- 3. プレゼントの箱タップ＆メッセージカード演出
+- =====================================================
      */
     function initGiftInteraction() {
       const giftBox = document.getElementById('gift-box-group');
