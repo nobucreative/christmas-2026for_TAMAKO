@@ -9,14 +9,15 @@
 
   <!-- LINE・SNSシェア時のプレビュー設定 (OGP) -->
   <meta property="og:title" content="Merry Christmas 🎄 for TAMAKO" />
-  <meta name="description" content="&#8203;" />
-  <meta property="og:description" content="&#8203;" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://nobucreative.github.io/christmas-2026for_TAMAKO/" />
   <meta property="og:image" content="https://nobucreative.github.io/christmas-2026for_TAMAKO/ogp.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="675" />
+  <!-- LINEで本文を勝手に抜粋させないための空白文字 -->
+  <meta name="description" content="&#8203;" />
+  <meta property="og:description" content="&#8203;" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Merry Christmas 🎄 for TAMAKO" />
   <meta name="twitter:image" content="https://nobucreative.github.io/christmas-2026for_TAMAKO/ogp.jpg" />
@@ -97,7 +98,7 @@
     }
 
     /* =========================================
-1. 導入：星降る夜空の入り口（UIなし）
+       1. 導入：星降る夜空の入り口（UIなし）
        ========================================= */
     .opening-sky {
       height: 82vh;
@@ -110,7 +111,7 @@
       padding-bottom: 10vh;
     }
 
-    /* 言葉を使わず自然に下へ誘う、3つの小さな温かい光の粒 */
+    /* 自然に下へ誘う3つの小さな温かい光の粒 */
     .scroll-motes {
       display: flex;
       flex-direction: column;
@@ -152,7 +153,7 @@
     }
 
     /* =========================================
-2. 記憶の降下セクション（約2.5スクロール分）
+       2. 記憶の降下セクション
        ========================================= */
     .memories-journey {
       position: relative;
@@ -166,7 +167,6 @@
       position: relative;
       width: 92%;
       max-width: 380px;
-      /* JSでスクロール位置に応じて opacity / transform を滑らかに制御 */
       opacity: 0;
       transform: translateY(28px) scale(0.95);
       will-change: opacity, transform;
@@ -177,7 +177,6 @@
       padding: 26px 12px;
     }
 
-    /* 左右にゆるやかに飛び石のように配置 */
     .memory-node.align-left {
       align-self: flex-start;
       margin-left: 2%;
@@ -192,7 +191,6 @@
       align-self: center;
     }
 
-    /* 記憶を包む温かい黄金色のボケ光 */
     .memory-orb {
       position: absolute;
       inset: -24px -28px;
@@ -225,7 +223,6 @@
       }
     }
 
-    /* 絵本風モチーフSVG */
     .memory-motif {
       width: 66px;
       height: 66px;
@@ -248,12 +245,12 @@
     }
 
     /* =========================================
-3. 地上クライマックス：雪原・ツリー・レンガの家・プレゼント
+       3. 地上クライマックス：雪原・ツリー・レンガの家・イカク
        ========================================= */
     .ground-scene {
       position: relative;
       width: 100%;
-      min-height: 82vh;
+      min-height: 85vh;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -261,7 +258,6 @@
       padding-top: 8vh;
     }
 
-    /* 地平線付近の柔らかな月明かりの滲み */
     .horizon-glow {
       position: absolute;
       bottom: 12%;
@@ -293,7 +289,7 @@
       overflow: visible;
     }
 
-    /* 煙突の煙アニメーション */
+    /* 煙突の煙 */
     .smoke-puff {
       animation: smokeRise 5.5s ease-out infinite;
       transform-origin: center;
@@ -302,20 +298,12 @@
     .smoke-puff.p3 { animation-delay: 3.6s; }
 
     @keyframes smokeRise {
-      0% {
-        opacity: 0;
-        transform: translate(0, 4px) scale(0.5);
-      }
-      20% {
-        opacity: 0.55;
-      }
-      100% {
-        opacity: 0;
-        transform: translate(12px, -38px) scale(1.6);
-      }
+      0% { opacity: 0; transform: translate(0, 4px) scale(0.5); }
+      20% { opacity: 0.55; }
+      100% { opacity: 0; transform: translate(12px, -38px) scale(1.6); }
     }
 
-    /* ツリーの小さな光（フェアリーライト） */
+    /* ツリーの光 */
     .tree-light {
       animation: twinkleLight 3.2s ease-in-out infinite;
     }
@@ -329,7 +317,7 @@
       50% { opacity: 1; }
     }
 
-    /* 窓の灯りのわずかなゆらぎ */
+    /* 窓の灯りのゆらぎ */
     .window-warmth {
       animation: windowFlicker 4.5s ease-in-out infinite;
     }
@@ -338,12 +326,22 @@
       50% { opacity: 1; }
     }
 
-    /* =========================================
-       プレゼントの箱（タップ可能・UIなし）
-       ========================================= */
+    /* イカク（レッサーパンダ）の小さなアニメーション */
+    .ikaku-panda {
+      animation: ikakuWiggle 4.8s ease-in-out infinite;
+      transform-origin: 218px 325px;
+    }
+    @keyframes ikakuWiggle {
+      0%, 82%, 100% { transform: scale(1); }
+      87% { transform: scale(1.03, 0.96) translateY(-1px); }
+      91% { transform: scale(0.97, 1.04) translateY(-2px); }
+      95% { transform: scale(1.02, 0.98) translateY(-1px); }
+    }
+
+    /* プレゼントの箱 */
     #gift-box-group {
       cursor: pointer;
-      transform-origin: 184px 318px;
+      transform-origin: 164px 318px;
       transition: transform 0.3s ease;
       animation: giftIdleWiggle 5.2s ease-in-out infinite;
     }
@@ -359,24 +357,16 @@
       96% { transform: rotate(-1deg); }
     }
 
-    /* さりげなくタップを誘う呼吸するような光 */
     .gift-aura {
       animation: giftAuraPulse 3s ease-in-out infinite;
-      transform-origin: 184px 312px;
+      transform-origin: 164px 312px;
     }
 
     @keyframes giftAuraPulse {
-      0%, 100% {
-        opacity: 0.45;
-        transform: scale(0.95);
-      }
-      50% {
-        opacity: 0.9;
-        transform: scale(1.1);
-      }
+      0%, 100% { opacity: 0.45; transform: scale(0.95); }
+      50% { opacity: 0.9; transform: scale(1.1); }
     }
 
-    /* 箱の周りの小さなきらめき */
     .gift-sparkle {
       animation: sparkleFloat 2.8s ease-in-out infinite;
     }
@@ -384,17 +374,10 @@
     .gift-sparkle.s3 { animation-delay: 1.8s; }
 
     @keyframes sparkleFloat {
-      0%, 100% {
-        opacity: 0.2;
-        transform: translateY(2px) scale(0.8);
-      }
-      50% {
-        opacity: 0.95;
-        transform: translateY(-4px) scale(1.15);
-      }
+      0%, 100% { opacity: 0.2; transform: translateY(2px) scale(0.8); }
+      50% { opacity: 0.95; transform: translateY(-4px) scale(1.15); }
     }
 
-    /* タップ時の箱のバウンスと蓋の開閉 */
     #gift-box-group.is-opening {
       animation: boxBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
@@ -407,7 +390,7 @@
     }
 
     #gift-lid {
-      transform-origin: 162px 298px;
+      transform-origin: 142px 298px;
       transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
     }
 
@@ -415,7 +398,7 @@
       transform: translate(-10px, -24px) rotate(-26deg);
     }
 
-    /* 箱から舞い上がる光の粒（バースト用コンテナ） */
+    /* 舞い上がる光の粒 */
     #burst-layer {
       position: fixed;
       inset: 0;
@@ -432,21 +415,13 @@
     }
 
     @keyframes particleFloatUp {
-      0% {
-        opacity: 0;
-        transform: translate(0, 0) scale(0.3);
-      }
-      20% {
-        opacity: 1;
-      }
-      100% {
-        opacity: 0;
-        transform: translate(var(--dx, 0px), var(--dy, -140px)) scale(1.2);
-      }
+      0% { opacity: 0; transform: translate(0, 0) scale(0.3); }
+      20% { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, -140px)) scale(1.2); }
     }
 
     /* =========================================
-4. メッセージカード（オーバーレイ・閉じる×なし）
+       4. メッセージカード
        ========================================= */
     .card-backdrop {
       position: fixed;
@@ -475,7 +450,6 @@
       max-width: 360px;
       padding: 40px 28px 36px;
       border-radius: 18px;
-      /* 温かみのあるクリーム色の紙の質感 */
       background:
         radial-gradient(circle at 15% 15%, rgba(255, 240, 245, 0.65) 0%, transparent 55%),
         radial-gradient(circle at 85% 85%, rgba(255, 232, 200, 0.55) 0%, transparent 55%),
@@ -497,7 +471,6 @@
       opacity: 1;
     }
 
-    /* カード内側の繊細な枠線（絵本・便箋風） */
     .message-card::before {
       content: "";
       position: absolute;
@@ -507,7 +480,6 @@
       pointer-events: none;
     }
 
-    /* カード上部の小さな星飾り */
     .card-ornament {
       display: block;
       margin: 0 auto 22px;
@@ -539,7 +511,6 @@
       color: #5a3f46;
     }
 
-    /* PCなど横幅が広い画面での微調整 */
     @media (min-width: 600px) {
       .memory-text {
         font-size: 1.08rem;
@@ -553,13 +524,8 @@
 </head>
 <body>
 
-  <!-- 夜空の淡い光 -->
   <div class="sky-glow" aria-hidden="true"></div>
-
-  <!-- 星とほんのり光るピンクの雪 -->
   <canvas id="snow-canvas" aria-hidden="true"></canvas>
-
-  <!-- 箱から舞い上がる光の粒レイヤー -->
   <div id="burst-layer" aria-hidden="true"></div>
 
   <main class="story-container">
@@ -579,7 +545,6 @@
       <!-- 記憶 1 -->
       <article class="memory-node align-left">
         <div class="memory-orb"></div>
-        <!-- モチーフ：乾杯のグラスと温かい光 -->
         <svg class="memory-motif" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="32" cy="14" r="3" fill="#FFE6B3" opacity="0.85"/>
           <path d="M18 22L24 38C25 40.5 27.5 41.5 29.5 40.8C31.5 40 32.5 37.8 31.8 35.5L26 20L18 22Z" stroke="#FFE9D6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="rgba(255, 210, 170, 0.16)"/>
@@ -587,39 +552,32 @@
           <path d="M46 22L40 38C39 40.5 36.5 41.5 34.5 40.8C32.5 40 31.5 37.8 32.2 35.5L38 20L46 22Z" stroke="#FFD6E7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="rgba(255, 192, 220, 0.18)"/>
           <path d="M35 41L32.5 49M29 48L36.5 50.5" stroke="#FFD6E7" stroke-width="1.8" stroke-linecap="round"/>
         </svg>
-        <p class="memory-text">シュラスコと居酒屋での出会い
-改札での握手覚えてるよ</p>
+        <p class="memory-text">最初はシュラスコと居酒屋
+帰りの改札の握手、覚えてる</p>
       </article>
 
       <!-- 記憶 2 -->
       <article class="memory-node align-right">
         <div class="memory-orb"></div>
-        <!-- モチーフ：ふたつの小さなプレゼントと温かいハート -->
         <svg class="memory-motif" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- 温かい小さなハート -->
           <path d="M32 21C30.4 17.6 25.5 17.6 25.5 21.4C25.5 24.4 30.2 26.8 32 28.5C33.8 26.8 38.5 24.4 38.5 21.4C38.5 17.6 33.6 17.6 32 21Z" fill="rgba(255, 192, 218, 0.45)" stroke="#FFD6E7" stroke-width="1.5" stroke-linejoin="round"/>
-          <!-- 左のプレゼント -->
           <rect x="12" y="34" width="18" height="15" rx="2.5" stroke="#FFE9D6" stroke-width="1.7" fill="rgba(255, 210, 175, 0.16)"/>
           <rect x="10.5" y="30" width="21" height="4.5" rx="1.5" stroke="#FFE9D6" stroke-width="1.7" fill="rgba(255, 210, 175, 0.22)"/>
           <path d="M21 30V49" stroke="#FFE6B3" stroke-width="1.6"/>
-          <!-- 右のプレゼント -->
           <rect x="34" y="36" width="18" height="13" rx="2.5" stroke="#FFD6E7" stroke-width="1.7" fill="rgba(255, 184, 217, 0.16)"/>
           <rect x="32.5" y="32" width="21" height="4.5" rx="1.5" stroke="#FFD6E7" stroke-width="1.7" fill="rgba(255, 184, 217, 0.22)"/>
           <path d="M43 32V49" stroke="#FFE9D6" stroke-width="1.6"/>
         </svg>
         <p class="memory-text">はじめてのご飯、ラムしゃぶとイタリアン
 プレゼント交換したね。
-その夜には突然だけど気持ち伝えたね。</p>
+その夜には突然だけど、気持ち伝えたね。</p>
       </article>
 
       <!-- 記憶 3 -->
       <article class="memory-node align-left">
         <div class="memory-orb"></div>
-        <!-- モチーフ：三日月の下の小さなノートPC -->
         <svg class="memory-motif" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- 三日月 -->
           <path d="M44 12C40.5 13 38.5 16.5 39.5 20C40.5 23.5 44 25.5 47.5 24.5C44.8 26.2 41 25.6 38.8 23C36.6 20.4 36.8 16.5 39.2 14.1C40.6 12.7 42.3 12 44 12Z" fill="#FFE6B3" stroke="#FFE6B3" stroke-width="1.2" stroke-linejoin="round"/>
-          <!-- ノートPC -->
           <rect x="18" y="29" width="26" height="17" rx="2.5" stroke="#FFE9D6" stroke-width="1.8" fill="rgba(255, 224, 185, 0.14)"/>
           <path d="M13 48H49" stroke="#FFE9D6" stroke-width="2" stroke-linecap="round"/>
           <path d="M27 37.5L30 40L35.5 34.5" stroke="#FFD6E7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
@@ -630,13 +588,10 @@
       <!-- 記憶 4 -->
       <article class="memory-node align-right">
         <div class="memory-orb"></div>
-        <!-- モチーフ：ピザと湯気の立つチャイティーラテ -->
         <svg class="memory-motif" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- ピザ -->
           <path d="M12 45L20 22L31 41L12 45Z" stroke="#FFE9D6" stroke-width="1.7" stroke-linejoin="round" fill="rgba(255, 210, 150, 0.18)"/>
           <circle cx="20" cy="34" r="2" fill="#FFD6E7"/>
           <circle cx="23" cy="39" r="1.6" fill="#FFE6B3"/>
-          <!-- 温かいカップ -->
           <path d="M36 29H50L48.5 46C48.3 47.5 47.2 48.5 45.8 48.5H40.2C38.8 48.5 37.7 47.5 37.5 46L36 29Z" stroke="#FFE9D6" stroke-width="1.7" stroke-linejoin="round" fill="rgba(255, 225, 200, 0.16)"/>
           <path d="M34.5 29H51.5" stroke="#FFE9D6" stroke-width="1.8" stroke-linecap="round"/>
           <path d="M40 23C40 20 42.5 20 42.5 17" stroke="#FFD6E7" stroke-width="1.5" stroke-linecap="round"/>
@@ -646,19 +601,16 @@
 教えてくれたチャイティーラテの飲み方。
 おいしかった。
 散歩しながら聞いた
-たまちゃんのきもちいまも覚えてる</p>
+たまちゃんの気持ち、いまも覚えてる</p>
       </article>
 
       <!-- 記憶 5 -->
       <article class="memory-node align-left">
         <div class="memory-orb"></div>
-        <!-- モチーフ：温かい和食のお椀とハンバーガー -->
         <svg class="memory-motif" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- 和食のお椀とお箸 -->
           <path d="M11 35H31C31 42.5 26.8 47 21 47C15.2 47 11 42.5 11 35Z" stroke="#FFE9D6" stroke-width="1.7" stroke-linejoin="round" fill="rgba(255, 220, 185, 0.16)"/>
           <path d="M16 49H26" stroke="#FFE9D6" stroke-width="1.7" stroke-linecap="round"/>
           <path d="M15 26L28 32M17 22L29 29" stroke="#FFE6B3" stroke-width="1.5" stroke-linecap="round"/>
-          <!-- ハンバーガー -->
           <path d="M36 33C36 27.5 40 24.5 45 24.5C50 24.5 54 27.5 54 33H36Z" stroke="#FFD6E7" stroke-width="1.7" stroke-linejoin="round" fill="rgba(255, 200, 170, 0.18)"/>
           <path d="M35 37C37 35.5 39 38.5 41 37C43 35.5 45 38.5 47 37C49 35.5 51 38.5 55 37" stroke="#FFE6B3" stroke-width="1.6" stroke-linecap="round"/>
           <path d="M37 41H53V43.5C53 45.5 51.2 47 49 47H41C38.8 47 37 45.5 37 43.5V41Z" stroke="#FFD6E7" stroke-width="1.7" stroke-linejoin="round" fill="rgba(255, 200, 170, 0.14)"/>
@@ -671,11 +623,9 @@
       <!-- 記憶 6 -->
       <article class="memory-node align-right">
         <div class="memory-orb"></div>
-        <!-- モチーフ：星空のプラネタリウムドーム -->
         <svg class="memory-motif" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M14 44C14 31.8 22 22 32 22C42 22 50 31.8 50 44" stroke="#FFE9D6" stroke-width="1.8" stroke-linecap="round" fill="rgba(196, 175, 255, 0.14)"/>
           <path d="M10 44H54" stroke="#FFE9D6" stroke-width="1.8" stroke-linecap="round"/>
-          <!-- ドームの中と外の星 -->
           <circle cx="25" cy="34" r="1.5" fill="#FFE6B3"/>
           <circle cx="33" cy="29" r="2" fill="#FFD6E7"/>
           <circle cx="40" cy="36" r="1.4" fill="#FFE6B3"/>
@@ -690,13 +640,10 @@
       <!-- 記憶 7 -->
       <article class="memory-node align-center">
         <div class="memory-orb"></div>
-        <!-- モチーフ：パーカーとキャップ -->
         <svg class="memory-motif" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- パーカー -->
           <path d="M17 26L11 33L14.5 36L17 33V48H33V33L35.5 36L39 33L33 26" stroke="#FFE9D6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="rgba(255, 215, 195, 0.15)"/>
           <path d="M20 26C20 22 22.2 19.5 25 19.5C27.8 19.5 30 22 30 26" stroke="#FFE9D6" stroke-width="1.7" stroke-linecap="round"/>
           <path d="M23.5 26V31M26.5 26V31" stroke="#FFD6E7" stroke-width="1.4" stroke-linecap="round"/>
-          <!-- キャップ -->
           <path d="M39 45C39 40.5 42.5 37 47 37C51.5 37 55 40.5 55 45H39Z" stroke="#FFD6E7" stroke-width="1.7" stroke-linejoin="round" fill="rgba(255, 184, 217, 0.18)"/>
           <path d="M53.5 45H59C59 43.2 57 42.4 54.5 42.8" stroke="#FFD6E7" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
@@ -707,14 +654,13 @@
 
     </section>
 
-    <!-- 3. 地上クライマックス：大きなゴールドクレスト、小さなレンガの家、プレゼントの箱 -->
+    <!-- 3. 地上クライマックス：ゴールドクレスト、レンガの家、イカク、プレゼントの箱 -->
     <section class="ground-scene" aria-label="雪の夜のゴールドクレストと小さなレンガの家">
       <div class="horizon-glow" aria-hidden="true"></div>
 
       <div class="scene-svg-wrapper">
         <svg class="scene-svg" viewBox="0 0 400 410" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <!-- 雪原の月明かりグラデーション -->
             <linearGradient id="snowHillBack" x1="200" y1="280" x2="200" y2="410" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#3c2d5c"/>
               <stop offset="100%" stop-color="#271d3f"/>
@@ -724,8 +670,6 @@
               <stop offset="45%" stop-color="#dccce9"/>
               <stop offset="100%" stop-color="#bda8d4"/>
             </linearGradient>
-
-            <!-- ゴールドクレストの豊かな黄緑〜エメラルドグラデーション -->
             <linearGradient id="goldCrestGrad" x1="155" y1="60" x2="155" y2="315" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#b8d977"/>
               <stop offset="45%" stop-color="#75a858"/>
@@ -735,28 +679,20 @@
               <stop offset="0%" stop-color="#d7eb9b" stop-opacity="0.7"/>
               <stop offset="100%" stop-color="#5c8e50" stop-opacity="0"/>
             </linearGradient>
-
-            <!-- レンガの家のテラコッタグラデーション -->
             <linearGradient id="brickWall" x1="295" y1="240" x2="295" y2="325" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#b86b58"/>
               <stop offset="100%" stop-color="#8c4a3e"/>
             </linearGradient>
-
-            <!-- 窓の温かい光 -->
             <radialGradient id="windowGlow" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stop-color="#fff5cc"/>
               <stop offset="55%" stop-color="#ffca7a" stop-opacity="0.8"/>
               <stop offset="100%" stop-color="#ffae52" stop-opacity="0"/>
             </radialGradient>
-
-            <!-- プレゼントの箱のオーラ -->
             <radialGradient id="giftAuraGrad" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stop-color="#ffe0a8" stop-opacity="0.75"/>
               <stop offset="50%" stop-color="#ffb8d9" stop-opacity="0.32"/>
               <stop offset="100%" stop-color="#ffb8d9" stop-opacity="0"/>
             </radialGradient>
-
-            <!-- 柔らかい発光フィルター -->
             <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
               <feGaussianBlur stdDeviation="3.5" result="blur"/>
               <feMerge>
@@ -772,141 +708,149 @@
           <!-- 手前の雪原 -->
           <path d="M-20 340 Q 115 305, 240 326 T 420 320 L 420 420 L -20 420 Z" fill="url(#snowHillFront)"/>
 
-          <!-- 家の窓から雪原に落ちる温かい光の反射 -->
+          <!-- 家の窓から雪原に落ちる温かい光 -->
           <ellipse cx="298" cy="336" rx="42" ry="12" fill="url(#windowGlow)" opacity="0.45" class="window-warmth"/>
 
           <!-- =========================================
                小さくミニマルな温かいレンガの家
                ========================================= -->
           <g id="brick-house">
-            <!-- 煙突から立ち昇る煙 -->
             <circle cx="322" cy="224" r="4.5" fill="#f7e8f4" opacity="0.4" class="smoke-puff p1"/>
             <circle cx="324" cy="220" r="5.5" fill="#f7e8f4" opacity="0.35" class="smoke-puff p2"/>
             <circle cx="321" cy="222" r="4" fill="#f7e8f4" opacity="0.3" class="smoke-puff p3"/>
-
-            <!-- 煙突 -->
             <rect x="315" y="226" width="12" height="24" rx="1.5" fill="#8b4b3f"/>
             <path d="M313 226 Q 321 222 329 226" stroke="#f5ebf7" stroke-width="3.5" stroke-linecap="round"/>
-
-            <!-- 家の本体（テラコッタレンガ） -->
             <rect x="262" y="264" width="72" height="60" rx="2" fill="url(#brickWall)"/>
-
-            <!-- レンガの繊細な質感（絵本風） -->
             <g stroke="#73392f" stroke-width="1" opacity="0.42">
-              <line x1="266" y1="274" x2="278" y2="274"/>
-              <line x1="316" y1="274" x2="328" y2="274"/>
-              <line x1="268" y1="286" x2="280" y2="286"/>
-              <line x1="312" y1="292" x2="326" y2="292"/>
-              <line x1="266" y1="306" x2="279" y2="306"/>
-              <line x1="315" y1="310" x2="330" y2="310"/>
+              <line x1="266" y1="274" x2="278" y2="274"/><line x1="316" y1="274" x2="328" y2="274"/>
+              <line x1="268" y1="286" x2="280" y2="286"/><line x1="312" y1="292" x2="326" y2="292"/>
+              <line x1="266" y1="306" x2="279" y2="306"/><line x1="315" y1="310" x2="330" y2="310"/>
               <line x1="286" y1="316" x2="298" y2="316"/>
             </g>
-
-            <!-- 三角屋根 -->
             <path d="M254 267 L298 228 L342 267 Z" fill="#5e3a4c"/>
-            <!-- 屋根に積もった柔らかな雪 -->
             <path d="M252 267 L298 226 L344 267 C339 271 333 268 328 263 L298 236 L268 263 C263 268 257 271 252 267 Z" fill="#f7eef8"/>
-
-            <!-- 温かい灯りが漏れる窓 -->
             <circle cx="298" cy="288" r="24" fill="url(#windowGlow)" opacity="0.55" class="window-warmth"/>
             <rect x="287" y="277" width="22" height="22" rx="3" fill="#ffdf94" stroke="#5e3a4c" stroke-width="2" class="window-warmth"/>
-            <!-- 窓の格子 -->
             <line x1="298" y1="277" x2="298" y2="299" stroke="#7d4a44" stroke-width="1.5"/>
             <line x1="287" y1="288" x2="309" y2="288" stroke="#7d4a44" stroke-width="1.5"/>
-
-            <!-- 小さな木のドア -->
             <path d="M270 324 V305 C270 301.5 273 299 276.5 299 C280 299 283 301.5 283 305 V324 Z" fill="#633834"/>
             <circle cx="280" cy="312" r="1.2" fill="#ffe0a3"/>
-
-            <!-- 家の足元の雪 -->
             <ellipse cx="298" cy="325" rx="40" ry="5" fill="#efe6f7"/>
           </g>
 
           <!-- =========================================
-               大きなゴールドクレスト（絵本風SVG）
+               大きなゴールドクレスト
                ========================================= -->
           <g id="gold-crest-tree">
-            <!-- ツリーの影 -->
-            <ellipse cx="145" cy="330" rx="52" ry="9" fill="#9e8ab8" opacity="0.38"/>
-
-            <!-- 幹 -->
-            <rect x="139" y="298" width="12" height="32" rx="3" fill="#5e4038"/>
-
-            <!-- ゴールドクレスト特有の細長く柔らかな円錐シルエット（層を重ねて温かく） -->
-            <path d="M145 56
-                     C155 96, 174 134, 184 178
-                     C193 218, 200 264, 198 298
-                     C197 308, 175 314, 145 314
-                     C115 314, 93 308, 92 298
-                     C90 264, 97 218, 106 178
-                     C116 134, 135 96, 145 56 Z"
+            <ellipse cx="115" cy="330" rx="46" ry="9" fill="#9e8ab8" opacity="0.38"/>
+            <rect x="109" y="298" width="12" height="32" rx="3" fill="#5e4038"/>
+            <path d="M115 56
+                     C125 96, 144 134, 154 178
+                     C163 218, 170 264, 168 298
+                     C167 308, 145 314, 115 314
+                     C85 314, 63 308, 62 298
+                     C60 264, 67 218, 76 178
+                     C86 134, 105 96, 115 56 Z"
                   fill="url(#goldCrestGrad)"/>
-
-            <!-- 柔らかな葉のハイライト -->
-            <path d="M145 58 C137 98, 121 138, 112 182 C104 222, 100 264, 104 298 C118 304, 134 306, 145 304 C139 240, 142 150, 145 58 Z"
+            <path d="M115 58 C107 98, 91 138, 82 182 C74 222, 70 264, 74 298 C88 304, 104 306, 115 304 C109 240, 112 150, 115 58 Z"
                   fill="url(#goldCrestHighlight)"/>
-
-            <!-- 葉の重なりとほんのりピンクを帯びた雪の装飾 -->
             <g stroke-linecap="round" fill="none">
-              <path d="M132 106 Q145 112 158 106" stroke="#fcebf4" stroke-width="3" opacity="0.82"/>
-              <path d="M120 152 Q136 159 152 154" stroke="#fcebf4" stroke-width="3.2" opacity="0.78"/>
-              <path d="M150 176 Q165 182 178 175" stroke="#fcebf4" stroke-width="3" opacity="0.72"/>
-              <path d="M107 208 Q126 216 144 210" stroke="#fcebf4" stroke-width="3.4" opacity="0.78"/>
-              <path d="M146 232 Q166 238 186 230" stroke="#fcebf4" stroke-width="3.2" opacity="0.72"/>
-              <path d="M100 266 Q124 275 148 268" stroke="#fcebf4" stroke-width="3.6" opacity="0.75"/>
-              <path d="M152 282 Q174 288 193 280" stroke="#fcebf4" stroke-width="3.4" opacity="0.7"/>
+              <path d="M102 106 Q115 112 128 106" stroke="#fcebf4" stroke-width="3" opacity="0.82"/>
+              <path d="M90 152 Q106 159 122 154" stroke="#fcebf4" stroke-width="3.2" opacity="0.78"/>
+              <path d="M120 176 Q135 182 148 175" stroke="#fcebf4" stroke-width="3" opacity="0.72"/>
+              <path d="M77 208 Q96 216 114 210" stroke="#fcebf4" stroke-width="3.4" opacity="0.78"/>
+              <path d="M116 232 Q136 238 156 230" stroke="#fcebf4" stroke-width="3.2" opacity="0.72"/>
+              <path d="M70 266 Q94 275 118 268" stroke="#fcebf4" stroke-width="3.6" opacity="0.75"/>
+              <path d="M122 282 Q144 288 163 280" stroke="#fcebf4" stroke-width="3.4" opacity="0.7"/>
             </g>
-
-            <!-- ツリーに小さく瞬く妖精のような温かな光 -->
             <g filter="url(#softGlow)">
-              <circle cx="145" cy="56" r="3.5" fill="#fff4c4" class="tree-light l1"/>
-              <circle cx="136" cy="128" r="2.3" fill="#ffe2a8" class="tree-light l2"/>
-              <circle cx="160" cy="154" r="2.2" fill="#ffd1e8" class="tree-light l3"/>
-              <circle cx="126" cy="188" r="2.5" fill="#fff0ba" class="tree-light l4"/>
-              <circle cx="168" cy="214" r="2.3" fill="#ffe2a8" class="tree-light l5"/>
-              <circle cx="138" cy="246" r="2.4" fill="#ffd1e8" class="tree-light l2"/>
-              <circle cx="116" cy="284" r="2.2" fill="#fff0ba" class="tree-light l3"/>
-              <circle cx="176" cy="264" r="2.2" fill="#ffe2a8" class="tree-light l1"/>
+              <circle cx="115" cy="56" r="3.5" fill="#fff4c4" class="tree-light l1"/>
+              <circle cx="106" cy="128" r="2.3" fill="#ffe2a8" class="tree-light l2"/>
+              <circle cx="130" cy="154" r="2.2" fill="#ffd1e8" class="tree-light l3"/>
+              <circle cx="96" cy="188" r="2.5" fill="#fff0ba" class="tree-light l4"/>
+              <circle cx="138" cy="214" r="2.3" fill="#ffe2a8" class="tree-light l5"/>
+              <circle cx="108" cy="246" r="2.4" fill="#ffd1e8" class="tree-light l2"/>
+              <circle cx="86" cy="284" r="2.2" fill="#fff0ba" class="tree-light l3"/>
+              <circle cx="146" cy="264" r="2.2" fill="#ffe2a8" class="tree-light l1"/>
             </g>
           </g>
 
           <!-- =========================================
-               ツリーの足元のプレゼントの箱（タップ対象）
+               イカク（レッサーパンダ・アピール役）
+               ========================================= -->
+          <g id="ikaku-panda" class="ikaku-panda">
+            <ellipse cx="218" cy="336" rx="10" ry="3.5" fill="#8b76a8" opacity="0.45"/>
+
+            <!-- 尻尾（しましま） -->
+            <path d="M224 330 C229 330, 233 333, 231 336 C229 338, 222 334, 224 330 Z" fill="#8c4227"/>
+            <path d="M226 331 L228 335" stroke="#3b1f16" stroke-width="1.8"/>
+            <path d="M229 332 L231 336" stroke="#3b1f16" stroke-width="1.8"/>
+
+            <!-- 後ろ足 -->
+            <rect x="211" y="327" width="4.5" height="9" rx="1.5" fill="#1f1816"/>
+            <rect x="220" y="327" width="4.5" height="9" rx="1.5" fill="#1f1816"/>
+
+            <!-- 胴体（黒・濃茶） -->
+            <rect x="211" y="308" width="14" height="21" rx="6" fill="#241b18"/>
+            <path d="M211 312 C210 318, 210 326, 213 328 C213 323, 212 315, 211 312 Z" fill="#9e4c2a"/>
+
+            <!-- 両腕（バンザイ・威嚇ポーズ） -->
+            <path d="M213 311 C208 306, 206 298, 209 296 C212 295, 214 302, 215 308 Z" fill="#241b18"/>
+            <circle cx="209" cy="296" r="2" fill="#241b18"/>
+            <circle cx="209" cy="296" r="1" fill="#9e4c2a"/>
+            <path d="M222 311 C226 306, 229 298, 226 296 C223 295, 221 302, 220 308 Z" fill="#241b18"/>
+            <circle cx="226" cy="296" r="2" fill="#241b18"/>
+            <circle cx="226" cy="296" r="1" fill="#9e4c2a"/>
+
+            <!-- 頭部 -->
+            <ellipse cx="218" cy="305" rx="9" ry="7" fill="#241b18"/>
+            <!-- 耳 -->
+            <path d="M210 299 L206 295 L212 296 Z" fill="#241b18"/>
+            <path d="M211 299 L208 296 L212 297 Z" fill="#ffffff"/>
+            <path d="M226 299 L230 295 L224 296 Z" fill="#241b18"/>
+            <path d="M225 299 L228 296 L224 297 Z" fill="#ffffff"/>
+
+            <!-- 白いお顔の模様 -->
+            <path d="M211 305 C211 301, 225 301, 225 305 C225 309, 211 309, 211 305 Z" fill="#ffffff" opacity="0.95"/>
+            <path d="M215 304 C215 302, 221 302, 221 304 C221 307, 215 307, 215 304 Z" fill="#a8532f"/>
+            <!-- 目・鼻 -->
+            <circle cx="214.5" cy="304.5" r="1" fill="#140e0c"/>
+            <circle cx="221.5" cy="304.5" r="1" fill="#140e0c"/>
+            <polygon points="218,306.5 216.5,305.2 219.5,305.2" fill="#140e0c"/>
+            <!-- ほっぺの茶色縦縞 -->
+            <path d="M212 304 L213 308" stroke="#8c4227" stroke-width="0.8"/>
+            <path d="M224 304 L223 308" stroke="#8c4227" stroke-width="0.8"/>
+
+            <!-- 小さな黄色い王冠 -->
+            <path d="M214 298 L213 294 L216 296 L218 293 L220 296 L223 294 L222 298 Z" fill="#ffd13b" stroke="#cf9c1b" stroke-width="0.6"/>
+          </g>
+
+          <!-- =========================================
+               プレゼントの箱（タップ対象）
                ========================================= -->
           <g id="gift-box-group" role="button" tabindex="0" aria-label="プレゼントの箱を開く">
-            <!-- さりげなくタップを誘う温かいオーラ -->
-            <circle cx="184" cy="316" r="38" fill="url(#giftAuraGrad)" class="gift-aura"/>
+            <circle cx="164" cy="316" r="38" fill="url(#giftAuraGrad)" class="gift-aura"/>
+            <ellipse cx="164" cy="336" rx="26" ry="5.5" fill="#8b76a8" opacity="0.45"/>
 
-            <!-- 箱の影 -->
-            <ellipse cx="184" cy="336" rx="26" ry="5.5" fill="#8b76a8" opacity="0.45"/>
-
-            <!-- 箱の本体 -->
             <g id="gift-body">
-              <rect x="163" y="305" width="42" height="30" rx="4" fill="#e87a90"/>
-              <!-- 少し陰影をつけて温かみを -->
-              <rect x="163" y="305" width="42" height="6" fill="#d4637a" opacity="0.45"/>
-              <!-- 縦のリボン -->
-              <rect x="180" y="305" width="8" height="30" fill="#ffe1a8"/>
+              <rect x="143" y="305" width="42" height="30" rx="4" fill="#e87a90"/>
+              <rect x="143" y="305" width="42" height="6" fill="#d4637a" opacity="0.45"/>
+              <rect x="160" y="305" width="8" height="30" fill="#ffe1a8"/>
             </g>
 
-            <!-- 箱の蓋（タップ時に開く） -->
             <g id="gift-lid">
-              <rect x="159" y="296" width="50" height="11" rx="3.5" fill="#f28da1"/>
-              <!-- 蓋のリボン -->
-              <rect x="180" y="296" width="8" height="11" fill="#ffe6b5"/>
-              <!-- リボンの結び目（蝶々結び） -->
-              <path d="M184 296 C176 285, 166 289, 171 295 C174 297.5, 180 296.5, 184 296 Z" fill="#ffe6b5" stroke="#f0c784" stroke-width="1"/>
-              <path d="M184 296 C192 285, 202 289, 197 295 C194 297.5, 188 296.5, 184 296 Z" fill="#ffe6b5" stroke="#f0c784" stroke-width="1"/>
-              <circle cx="184" cy="296" r="3" fill="#fff0cf"/>
+              <rect x="139" y="296" width="50" height="11" rx="3.5" fill="#f28da1"/>
+              <rect x="160" y="296" width="8" height="11" fill="#ffe6b5"/>
+              <path d="M164 296 C156 285, 146 289, 151 295 C154 297.5, 160 296.5, 164 296 Z" fill="#ffe6b5" stroke="#f0c784" stroke-width="1"/>
+              <path d="M164 296 C172 285, 182 289, 177 295 C174 297.5, 168 296.5, 164 296 Z" fill="#ffe6b5" stroke="#f0c784" stroke-width="1"/>
+              <circle cx="164" cy="296" r="3" fill="#fff0cf"/>
             </g>
 
-            <!-- 箱の周りに浮かぶ小さなきらめき -->
-            <circle cx="154" cy="292" r="2" fill="#fff0c8" class="gift-sparkle s1"/>
-            <circle cx="215" cy="296" r="1.8" fill="#ffd6eb" class="gift-sparkle s2"/>
-            <circle cx="196" cy="280" r="1.6" fill="#fff0c8" class="gift-sparkle s3"/>
+            <circle cx="134" cy="292" r="2" fill="#fff0c8" class="gift-sparkle s1"/>
+            <circle cx="195" cy="296" r="1.8" fill="#ffd6eb" class="gift-sparkle s2"/>
+            <circle cx="176" cy="280" r="1.6" fill="#fff0c8" class="gift-sparkle s3"/>
 
-            <!-- スマホでタップしやすい透明なヒットエリア -->
-            <rect x="144" y="274" width="80" height="72" fill="transparent"/>
+            <rect x="124" y="274" width="80" height="72" fill="transparent"/>
           </g>
         </svg>
       </div>
@@ -914,10 +858,9 @@
 
   </main>
 
-  <!-- 4. メッセージカード（タップで浮かび上がる・閉じる×なし） -->
+  <!-- 4. メッセージカード -->
   <div id="card-backdrop" class="card-backdrop" role="dialog" aria-modal="true" aria-label="クリスマスからのメッセージ">
     <div class="message-card">
-      <!-- 小さな星の飾り -->
       <svg class="card-ornament" viewBox="0 0 36 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <path d="M18 2L19.6 7.4L25 9L19.6 10.6L18 16L16.4 10.6L11 9L16.4 7.4L18 2Z" fill="#e5b887"/>
         <circle cx="6" cy="9" r="1.5" fill="#e8a7b8"/>
@@ -936,9 +879,9 @@
 
   <script>
     /**
-- =====================================================
-- 1. 星とほんのり光るピンクの雪（Canvasアニメーション）
-- =====================================================
+     * =====================================================
+     * 1. 星とほんのり光るピンクの雪（Canvasアニメーション）
+     * =====================================================
      */
     function initSnowAndStars() {
       const canvas = document.getElementById('snow-canvas');
@@ -979,7 +922,7 @@
 
         flakes.length = 0;
         for (let i = 0; i < FLAKE_COUNT; i++) {
-          const depth = Math.random(); // 0: 遠く, 1: 近く
+          const depth = Math.random();
           flakes.push({
             x: Math.random() * width,
             y: Math.random() * height,
@@ -997,7 +940,6 @@
       function animate() {
         ctx.clearRect(0, 0, width, height);
 
-        // 夜空の星（スクロールするにつれ自然に薄くなる）
         const scrollRatio = Math.min(window.scrollY / (height * 1.6), 1);
         const starVisibility = Math.max(0.18, 1 - scrollRatio * 0.85);
 
@@ -1011,7 +953,6 @@
           ctx.fill();
         }
 
-        // ほんのり光るピンクの雪
         for (let i = 0; i < flakes.length; i++) {
           const f = flakes[i];
           f.y += f.speedY;
@@ -1025,7 +966,6 @@
           if (f.x > width + 10) f.x = -10;
           if (f.x < -10) f.x = width + 10;
 
-          // 柔らかな発光（放射グラデーション）
           const glowRadius = f.r * 3.2;
           const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, glowRadius);
           grad.addColorStop(0, f.color);
@@ -1054,9 +994,9 @@
     }
 
     /**
-- =====================================================
-- 2. スクロールに合わせて記憶が光の中に現れては消える演出
-- =====================================================
+     * =====================================================
+     * 2. スクロールに合わせて記憶が光の中に現れては消える演出
+     * =====================================================
      */
     function initMemoryScroll() {
       const nodes = Array.from(document.querySelectorAll('.memory-node'));
@@ -1073,19 +1013,15 @@
           const rect = el.getBoundingClientRect();
           const elCenter = rect.top + rect.height / 2;
 
-          // 画面中央からの距離（-1〜1 の範囲に正規化）
           const normDist = (elCenter - centerY) / (vh * 0.56);
           const absDist = Math.abs(normDist);
 
-          // 中央付近で最も明るく（1）、上下に離れると静かに消える（0）
           let opacity = 0;
           if (absDist < 1) {
-            // 滑らかなコサインカーブ
             opacity = Math.cos(absDist * Math.PI * 0.5);
             opacity = Math.pow(opacity, 1.35);
           }
 
-          // 下からふわっと上がり、上へ静かに抜けていく
           const translateY = normDist * 26;
           const scale = 0.94 + opacity * 0.06;
 
@@ -1108,9 +1044,9 @@
     }
 
     /**
-- =====================================================
-- 3. プレゼントの箱タップ＆メッセージカード演出
-- =====================================================
+     * =====================================================
+     * 3. プレゼントの箱タップ＆メッセージカード演出
+     * =====================================================
      */
     function initGiftInteraction() {
       const giftBox = document.getElementById('gift-box-group');
@@ -1120,7 +1056,6 @@
 
       let isAnimating = false;
 
-      // 箱から温かい黄金色とピンクの光の粒を舞い上げる
       function spawnLightBurst() {
         if (!burstLayer) return;
         const rect = giftBox.getBoundingClientRect();
@@ -1162,7 +1097,6 @@
         giftBox.classList.add('is-opening', 'is-open');
         spawnLightBurst();
 
-        // 蓋が開いて光が舞い上がった直後にカードがふわっと浮かぶ
         setTimeout(() => {
           backdrop.classList.add('is-visible');
           isAnimating = false;
@@ -1170,7 +1104,6 @@
       }
 
       function closeCard(e) {
-        // カード本体をタップしたときは閉じず、外側の暗い部分をタップしたときだけ静かに閉じる
         if (e.target !== backdrop) return;
         backdrop.classList.remove('is-visible');
         setTimeout(() => {
@@ -1189,7 +1122,6 @@
       backdrop.addEventListener('click', closeCard);
     }
 
-    // 読み込み完了後にすべてを開始
     window.onload = function () {
       try {
         initSnowAndStars();
