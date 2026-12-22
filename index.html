@@ -69,9 +69,11 @@
        ========================================= */
     #snow-canvas {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
       width: 100%;
-      height: 100%;
+      height: 100vh;
+      height: 100lvh;
       pointer-events: none;
       z-index: 10;
     }
@@ -926,7 +928,7 @@
   <script>
     /**
      * =====================================================
-     * 1. 星とほんのり光るピンクの雪（Canvasアニメーション）
+     * 1. 星とほんのり光るピンクの雪（経過時間ベースで一定速度に制御）
      * =====================================================
      */
     function initSnowAndStars() {
@@ -934,9 +936,10 @@
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
 
-      let width = window.innerWidth;
-      let height = window.innerHeight;
+      let width = 0;
+      let height = 0;
       let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let lastTime = 0;
 
       const stars = [];
       const flakes = [];
@@ -945,13 +948,27 @@
       const FLAKE_COUNT = 68;
       const PINK_COLORS = ['#ffb8d9', '#ffd8eb', '#fff0f7', '#ffc7e2'];
 
-      function resize() {
-        width = window.innerWidth;
-        height = window.innerHeight;
+      function resize(forceInit = false) {
+        const rect = canvas.getBoundingClientRect();
+        const newWidth = Math.round(rect.width) || window.innerWidth;
+        const newHeight = Math.round(rect.height) || window.innerHeight;
+
+        const widthChanged = Math.abs(newWidth - width) > 2;
+        const heightChanged = Math.abs(newHeight - height) > 2;
+
+        if (!forceInit && !widthChanged && !heightChanged) return;
+
+        width = newWidth;
+        height = newHeight;
         dpr = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = Math.floor(width * dpr);
         canvas.height = Math.floor(height * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // 画面の向き変更など横幅が変わったときだけ再生成（縦スクロール時のバー出入りではリセットしない）
+        if (forceInit || widthChanged) {
+          createParticles();
+        }
       }
 
       function createParticles() {
@@ -983,7 +1000,13 @@
         }
       }
 
-      function animate() {
+      function animate(now) {
+        if (!lastTime) lastTime = now;
+        // 60fps基準の経過時間倍率（120Hz端末での早送り・復帰時のワープを防止）
+        const elapsed = now - lastTime;
+        lastTime = now;
+        const dt = Math.max(0, Math.min(elapsed / 16.667, 2));
+
         ctx.clearRect(0, 0, width, height);
 
         const scrollRatio = Math.min(window.scrollY / (height * 1.6), 1);
@@ -991,7 +1014,7 @@
 
         for (let i = 0; i < stars.length; i++) {
           const s = stars[i];
-          s.phase += s.speed;
+          s.phase += s.speed * dt;
           const twinkle = (Math.sin(s.phase) * 0.45 + 0.55) * starVisibility;
           ctx.beginPath();
           ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
@@ -1001,9 +1024,9 @@
 
         for (let i = 0; i < flakes.length; i++) {
           const f = flakes[i];
-          f.y += f.speedY;
-          f.angle += f.swaySpeed;
-          f.x += Math.sin(f.angle) * f.swayAmp;
+          f.y += f.speedY * dt;
+          f.angle += f.swaySpeed * dt;
+          f.x += Math.sin(f.angle) * f.swayAmp * dt;
 
           if (f.y > height + 10) {
             f.y = -10;
@@ -1029,14 +1052,10 @@
         requestAnimationFrame(animate);
       }
 
-      resize();
-      createParticles();
-      window.addEventListener('resize', () => {
-        resize();
-        createParticles();
-      });
+      resize(true);
+      window.addEventListener('resize', () => resize(false));
 
-      animate();
+      requestAnimationFrame(animate);
     }
 
     /**
