@@ -157,7 +157,7 @@
        ========================================= */
     .memories-journey {
       position: relative;
-      padding: 4vh 20px 14vh;
+      padding: 4vh 14px 14vh;
       display: flex;
       flex-direction: column;
       gap: 16vh;
@@ -165,8 +165,8 @@
 
     .memory-node {
       position: relative;
-      width: 92%;
-      max-width: 380px;
+      width: 96%;
+      max-width: 400px;
       opacity: 0;
       transform: translateY(28px) scale(0.95);
       will-change: opacity, transform;
@@ -174,17 +174,17 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 26px 12px;
+      padding: 24px 8px;
     }
 
     .memory-node.align-left {
       align-self: flex-start;
-      margin-left: 2%;
+      margin-left: 1%;
     }
 
     .memory-node.align-right {
       align-self: flex-end;
-      margin-right: 2%;
+      margin-right: 1%;
     }
 
     .memory-node.align-center {
@@ -232,9 +232,9 @@
 
     .memory-text {
       font-family: 'Zen Kurenaido', 'Klee One', serif;
-      font-size: clamp(0.88rem, 3.8vw, 1.05rem);
-      line-height: 2.05;
-      letter-spacing: 0.05em;
+      font-size: clamp(0.78rem, 3.45vw, 1.02rem);
+      line-height: 1.95;
+      letter-spacing: 0.03em;
       color: #fff7ee;
       text-shadow:
         0 0 12px rgba(255, 215, 165, 0.55),
@@ -242,6 +242,10 @@
       white-space: pre-line;
       word-break: keep-all;
       overflow-wrap: anywhere;
+    }
+
+    .memory-node.is-long .memory-text {
+      line-height: 1.85;
     }
 
     /* =========================================
@@ -430,7 +434,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 20px;
       background: rgba(16, 10, 32, 0.62);
       backdrop-filter: blur(7px);
       -webkit-backdrop-filter: blur(7px);
@@ -448,7 +452,7 @@
       position: relative;
       width: 100%;
       max-width: 360px;
-      padding: 40px 28px 36px;
+      padding: 40px 22px 36px;
       border-radius: 18px;
       background:
         radial-gradient(circle at 15% 15%, rgba(255, 240, 245, 0.65) 0%, transparent 55%),
@@ -490,12 +494,13 @@
 
     .card-body {
       font-family: 'Klee One', 'Zen Kurenaido', serif;
-      font-size: 1.04rem;
+      font-size: clamp(0.82rem, 3.5vw, 1.02rem);
       line-height: 2.15;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.03em;
       color: #4a373d;
       text-align: left;
-      word-break: break-word;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
     }
 
     .card-body p + p {
@@ -513,11 +518,14 @@
 
     @media (min-width: 600px) {
       .memory-text {
-        font-size: 1.08rem;
+        font-size: 1.06rem;
       }
       .message-card {
         max-width: 400px;
         padding: 46px 36px 42px;
+      }
+      .card-body {
+        font-size: 1.04rem;
       }
     }
   </style>
@@ -545,6 +553,7 @@
       <!-- 記憶 1 -->
       <article class="memory-node align-left">
         <div class="memory-orb"></div>
+        <!-- モチーフ：乾杯のグラス -->
         <svg class="memory-motif" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="32" cy="14" r="3" fill="#FFE6B3" opacity="0.85"/>
           <path d="M18 22L24 38C25 40.5 27.5 41.5 29.5 40.8C31.5 40 32.5 37.8 31.8 35.5L26 20L18 22Z" stroke="#FFE9D6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="rgba(255, 210, 170, 0.16)"/>
@@ -559,35 +568,33 @@
       <!-- 記憶 2 -->
       <article class="memory-node align-right">
         <div class="memory-orb"></div>
+        <!-- モチーフ：弾む会話と温かいハート -->
         <svg class="memory-motif" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M32 21C30.4 17.6 25.5 17.6 25.5 21.4C25.5 24.4 30.2 26.8 32 28.5C33.8 26.8 38.5 24.4 38.5 21.4C38.5 17.6 33.6 17.6 32 21Z" fill="rgba(255, 192, 218, 0.45)" stroke="#FFD6E7" stroke-width="1.5" stroke-linejoin="round"/>
-          <rect x="12" y="34" width="18" height="15" rx="2.5" stroke="#FFE9D6" stroke-width="1.7" fill="rgba(255, 210, 175, 0.16)"/>
-          <rect x="10.5" y="30" width="21" height="4.5" rx="1.5" stroke="#FFE9D6" stroke-width="1.7" fill="rgba(255, 210, 175, 0.22)"/>
-          <path d="M21 30V49" stroke="#FFE6B3" stroke-width="1.6"/>
-          <rect x="34" y="36" width="18" height="13" rx="2.5" stroke="#FFD6E7" stroke-width="1.7" fill="rgba(255, 184, 217, 0.16)"/>
-          <rect x="32.5" y="32" width="21" height="4.5" rx="1.5" stroke="#FFD6E7" stroke-width="1.7" fill="rgba(255, 184, 217, 0.22)"/>
-          <path d="M43 32V49" stroke="#FFE9D6" stroke-width="1.6"/>
+          <!-- 中央上の温かいハート -->
+          <path d="M32 19.5C30 15.2 23.8 15.2 23.8 20.1C23.8 24 29.7 27.1 32 29.2C34.3 27.1 40.2 24 40.2 20.1C40.2 15.2 34 15.2 32 19.5Z" fill="rgba(255, 192, 218, 0.36)" stroke="#FFD6E7" stroke-width="1.7" stroke-linejoin="round"/>
+          <!-- きらめく星 -->
+          <path d="M17 17L17.8 19.1L19.9 19.9L17.8 20.7L17 22.8L16.2 20.7L14.1 19.9L16.2 19.1L17 17Z" fill="#FFE6B3" opacity="0.9"/>
+          <circle cx="48" cy="18" r="1.6" fill="#FFE6B3" opacity="0.85"/>
+          <!-- 左の会話吹き出し -->
+          <path d="M12 37C12 32.8 16.5 29.8 22 29.8C27.5 29.8 32 32.8 32 37C32 41.2 27.5 44.2 22 44.2C20.2 44.2 18.5 43.9 17.1 43.3L12.8 45.6L14.2 41.8C12.8 40.5 12 38.8 12 37Z" stroke="#FFE9D6" stroke-width="1.7" stroke-linejoin="round" fill="rgba(255, 220, 185, 0.16)"/>
+          <circle cx="19" cy="37" r="1.2" fill="#FFE6B3"/>
+          <circle cx="22.5" cy="37" r="1.2" fill="#FFE6B3"/>
+          <circle cx="26" cy="37" r="1.2" fill="#FFE6B3"/>
+          <!-- 右の会話吹き出し -->
+          <path d="M52 40C52 36 47.6 33 42.2 33C36.8 33 32.4 36 32.4 40C32.4 44 36.8 47 42.2 47C44 47 45.6 46.7 47 46.1L51.2 48.3L49.9 44.6C51.2 43.4 52 41.8 52 40Z" stroke="#FFD6E7" stroke-width="1.7" stroke-linejoin="round" fill="rgba(255, 184, 217, 0.16)"/>
+          <circle cx="38.8" cy="40" r="1.2" fill="#FFD6E7"/>
+          <circle cx="42.2" cy="40" r="1.2" fill="#FFD6E7"/>
+          <circle cx="45.6" cy="40" r="1.2" fill="#FFD6E7"/>
         </svg>
         <p class="memory-text">はじめてのご飯、ラムしゃぶとイタリアン
-プレゼント交換したね。
-その夜には突然だけど、気持ち伝えたね。</p>
+すごく価値観が合う！って盛り上がったね
+突然だったけど気持ち伝えたね</p>
       </article>
 
       <!-- 記憶 3 -->
       <article class="memory-node align-left">
         <div class="memory-orb"></div>
-        <svg class="memory-motif" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M44 12C40.5 13 38.5 16.5 39.5 20C40.5 23.5 44 25.5 47.5 24.5C44.8 26.2 41 25.6 38.8 23C36.6 20.4 36.8 16.5 39.2 14.1C40.6 12.7 42.3 12 44 12Z" fill="#FFE6B3" stroke="#FFE6B3" stroke-width="1.2" stroke-linejoin="round"/>
-          <rect x="18" y="29" width="26" height="17" rx="2.5" stroke="#FFE9D6" stroke-width="1.8" fill="rgba(255, 224, 185, 0.14)"/>
-          <path d="M13 48H49" stroke="#FFE9D6" stroke-width="2" stroke-linecap="round"/>
-          <path d="M27 37.5L30 40L35.5 34.5" stroke="#FFD6E7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
-        </svg>
-        <p class="memory-text">パソコン壊れて、macを届けに行った夜</p>
-      </article>
-
-      <!-- 記憶 4 -->
-      <article class="memory-node align-right">
-        <div class="memory-orb"></div>
+        <!-- モチーフ：ピザとチャイティーラテのカップ -->
         <svg class="memory-motif" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M12 45L20 22L31 41L12 45Z" stroke="#FFE9D6" stroke-width="1.7" stroke-linejoin="round" fill="rgba(255, 210, 150, 0.18)"/>
           <circle cx="20" cy="34" r="2" fill="#FFD6E7"/>
@@ -599,30 +606,38 @@
         </svg>
         <p class="memory-text">ピザ食べて
 教えてくれたチャイティーラテの飲み方。
-おいしかった。
+おいしかった
 散歩しながら聞いた
 たまちゃんの気持ち、いまも覚えてる</p>
+      </article>
+
+      <!-- 記憶 4 -->
+      <article class="memory-node align-right is-long">
+        <div class="memory-orb"></div>
+        <!-- モチーフ：ハンバーガーとトートバッグ -->
+        <svg class="memory-motif" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- ハンバーガー -->
+          <path d="M10 34C10 28.5 14 25.5 19 25.5C24 25.5 28 28.5 28 34H10Z" stroke="#FFD6E7" stroke-width="1.7" stroke-linejoin="round" fill="rgba(255, 200, 170, 0.18)"/>
+          <path d="M9 38C11 36.5 13 39.5 15 38C17 36.5 19 39.5 21 38C23 36.5 25 39.5 29 38" stroke="#FFE6B3" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M11 42H27V44.5C27 46.5 25.2 48 23 48H15C12.8 48 11 46.5 11 44.5V42Z" stroke="#FFD6E7" stroke-width="1.7" stroke-linejoin="round" fill="rgba(255, 200, 170, 0.14)"/>
+          <!-- トートバッグ -->
+          <path d="M39 29V23.5C39 20.2 41.5 18 44.5 18C47.5 18 50 20.2 50 23.5V29" stroke="#FFE9D6" stroke-width="1.7" stroke-linecap="round"/>
+          <path d="M34.5 29H54.5L53 46.2C52.8 47.4 51.8 48.2 50.6 48.2H38.4C37.2 48.2 36.2 47.4 36 46.2L34.5 29Z" stroke="#FFE9D6" stroke-width="1.7" stroke-linejoin="round" fill="rgba(255, 220, 185, 0.16)"/>
+          <path d="M39 34.5H50" stroke="#FFD6E7" stroke-width="1.3" stroke-linecap="round" opacity="0.85"/>
+          <circle cx="44.5" cy="34.5" r="1.5" fill="#FFE6B3"/>
+        </svg>
+        <p class="memory-text">渋谷でハンバーガー
+トートバッグの相談に前のめりで
+色々教えてくれたよね
+顔に出してなかったかもだけど
+真剣にたくさん考えてくれて
+ほんと嬉しかった</p>
       </article>
 
       <!-- 記憶 5 -->
       <article class="memory-node align-left">
         <div class="memory-orb"></div>
-        <svg class="memory-motif" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M11 35H31C31 42.5 26.8 47 21 47C15.2 47 11 42.5 11 35Z" stroke="#FFE9D6" stroke-width="1.7" stroke-linejoin="round" fill="rgba(255, 220, 185, 0.16)"/>
-          <path d="M16 49H26" stroke="#FFE9D6" stroke-width="1.7" stroke-linecap="round"/>
-          <path d="M15 26L28 32M17 22L29 29" stroke="#FFE6B3" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M36 33C36 27.5 40 24.5 45 24.5C50 24.5 54 27.5 54 33H36Z" stroke="#FFD6E7" stroke-width="1.7" stroke-linejoin="round" fill="rgba(255, 200, 170, 0.18)"/>
-          <path d="M35 37C37 35.5 39 38.5 41 37C43 35.5 45 38.5 47 37C49 35.5 51 38.5 55 37" stroke="#FFE6B3" stroke-width="1.6" stroke-linecap="round"/>
-          <path d="M37 41H53V43.5C53 45.5 51.2 47 49 47H41C38.8 47 37 45.5 37 43.5V41Z" stroke="#FFD6E7" stroke-width="1.7" stroke-linejoin="round" fill="rgba(255, 200, 170, 0.14)"/>
-        </svg>
-        <p class="memory-text">下北で和食たべたり
-渋谷でハンバーガー
-おいしかったね</p>
-      </article>
-
-      <!-- 記憶 6 -->
-      <article class="memory-node align-right">
-        <div class="memory-orb"></div>
+        <!-- モチーフ：プラネタリウムと星 -->
         <svg class="memory-motif" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M14 44C14 31.8 22 22 32 22C42 22 50 31.8 50 44" stroke="#FFE9D6" stroke-width="1.8" stroke-linecap="round" fill="rgba(196, 175, 255, 0.14)"/>
           <path d="M10 44H54" stroke="#FFE9D6" stroke-width="1.8" stroke-linecap="round"/>
@@ -633,13 +648,15 @@
           <circle cx="46" cy="17" r="1.5" fill="#FFD6E7" opacity="0.85"/>
         </svg>
         <p class="memory-text">プラネタリウム行って
-かにしゃぶ食べて♡馬の話も
+たまちゃんの爆睡ほんとホッコリ
+かにしゃぶとお肉たくさん食べて♡競馬の話
 すごく楽しかった</p>
       </article>
 
-      <!-- 記憶 7 -->
-      <article class="memory-node align-center">
+      <!-- 記憶 6 -->
+      <article class="memory-node align-right is-long">
         <div class="memory-orb"></div>
+        <!-- モチーフ：パーカーとキャップ -->
         <svg class="memory-motif" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M17 26L11 33L14.5 36L17 33V48H33V33L35.5 36L39 33L33 26" stroke="#FFE9D6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="rgba(255, 215, 195, 0.15)"/>
           <path d="M20 26C20 22 22.2 19.5 25 19.5C27.8 19.5 30 22 30 26" stroke="#FFE9D6" stroke-width="1.7" stroke-linecap="round"/>
@@ -649,7 +666,36 @@
         </svg>
         <p class="memory-text">湘南で作った
 オリジナルパーカーとキャップ
-待ち遠しいね</p>
+待ち遠しいよね
+実は帰りの車…睡魔と戦ってた笑
+でも2人の時間が大切で
+さよならが来なければいいのにって思った</p>
+      </article>
+
+      <!-- 記憶 7 -->
+      <article class="memory-node align-center">
+        <div class="memory-orb"></div>
+        <!-- モチーフ：舞台のペアチケットと輝く星 -->
+        <svg class="memory-motif" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- 未来を照らすキラキラ星 -->
+          <path d="M34 10L35.4 14.1L39.5 15.5L35.4 16.9L34 21L32.6 16.9L28.5 15.5L32.6 14.1L34 10Z" fill="#FFE6B3" opacity="0.95"/>
+          <path d="M48 16L48.9 18.4L51.3 19.3L48.9 20.2L48 22.6L47.1 20.2L44.7 19.3L47.1 18.4L48 16Z" fill="#FFD6E7" opacity="0.9"/>
+          <circle cx="20" cy="18" r="1.6" fill="#FFE6B3" opacity="0.85"/>
+          <circle cx="53" cy="27" r="1.2" fill="#FFE9D6" opacity="0.75"/>
+          <!-- 後ろのチケット -->
+          <g transform="rotate(-11 26 37)">
+            <path d="M12 29H38V34.2C36.4 34.2 35.2 35.4 35.2 37C35.2 38.6 36.4 39.8 38 39.8V45H12V39.8C13.6 39.8 14.8 38.6 14.8 37C14.8 35.4 13.6 34.2 12 34.2V29Z" stroke="#FFD6E7" stroke-width="1.6" stroke-linejoin="round" fill="rgba(255, 184, 217, 0.14)"/>
+          </g>
+          <!-- 前のチケット -->
+          <g transform="rotate(7 37 40)">
+            <path d="M23 31.5H51V36.8C49.4 36.8 48.2 38 48.2 39.6C48.2 41.2 49.4 42.4 51 42.4V47.7H23V42.4C24.6 42.4 25.8 41.2 25.8 39.6C25.8 38 24.6 36.8 23 36.8V31.5Z" stroke="#FFE9D6" stroke-width="1.7" stroke-linejoin="round" fill="rgba(255, 224, 185, 0.2)"/>
+            <line x1="42" y1="34" x2="42" y2="45.2" stroke="#FFE6B3" stroke-width="1.2" stroke-dasharray="2 2.4" stroke-linecap="round"/>
+            <path d="M33 36.6L33.9 38.7L36 39.6L33.9 40.5L33 42.6L32.1 40.5L30 39.6L32.1 38.7L33 36.6Z" fill="#FFE6B3"/>
+          </g>
+        </svg>
+        <p class="memory-text">来年はVIVANTや劇団四季
+なんだか予定が自然と決まっていって
+楽しみがいっぱいだね</p>
       </article>
 
     </section>
@@ -868,7 +914,7 @@
       </svg>
 
       <div class="card-body">
-        <p>出会って、こうして一緒の時間をたくさん作ってくれてありがとう<br />いまも、最初の頃と変わらないというか、もっと温かい気持ちになっています❣️</p>
+        <p>出会って、こうして一緒の時間を<br />たくさん作ってくれてありがとう<br />いまも、最初の頃と変わらないというか、<br />もっと温かい気持ちになっています❣️</p>
         <div class="card-signature">
           Merry Christmas🎄<br />
           のぶ
